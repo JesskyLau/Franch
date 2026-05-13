@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learn French - 学法语</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="logo">
+                <span class="logo-icon">&#127467;&#127479;</span>
+                <h1>学法语</h1>
+            </div>
+
+            <nav class="nav-section">
+                <h3>学习模式</h3>
+                <button class="nav-btn active" data-view="flashcards">
+                    <span class="nav-icon">&#x1F4C7;</span> 单词卡片
+                </button>
+                <button class="nav-btn" data-view="quiz">
+                    <span class="nav-icon">&#x270F;&#xFE0F;</span> 选择题测验
+                </button>
+            </nav>
+
+            <div class="nav-section">
+                <h3>级别</h3>
+                <div class="level-list" id="levelList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="nav-section">
+                <h3>分类</h3>
+                <div class="category-list" id="categoryList">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <div class="nav-section progress-section">
+                <h3>学习进度</h3>
+                <div class="progress-stats">
+                    <div class="stat">
+                        <span class="stat-value" id="statLearned">0</span>
+                        <span class="stat-label">已学单词</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statTotal">70</span>
+                        <span class="stat-label">总单词数</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-value" id="statStreak">0</span>
+                        <span class="stat-label">连续天数</span>
+                    </div>
+                </div>
+                <div class="progress-bar-wrapper">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main content -->
+        <main class="main" id="mainContent">
+            <!-- Flashcard View -->
+            <div id="flashcardView" class="view active">
+                <div class="flashcard-container">
+                    <div class="flashcard-stage">
+                        <div class="flashcard" id="flashcard">
+                            <div class="flashcard-inner" id="flashcardInner">
+                                <div class="flashcard-front">
+                                    <div class="card-word" id="cardFrench">Bonjour</div>
+                                    <div class="card-pronunciation" id="cardPronunciation">bohn-zhoor</div>
+                                    <button class="btn-speak" id="btnSpeak" title="发音">&#x1F50A;</button>
+                                </div>
+                                <div class="flashcard-back">
+                                    <div class="card-word chinese" id="cardChinese">你好 / 早上好</div>
+                                    <div class="card-hint">点击卡片翻转</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flashcard-controls">
+                        <button class="btn-nav" id="btnPrev" title="上一个">&#x25C0;</button>
+                        <div class="card-actions">
+                            <button class="btn btn-dunno" id="btnDunno">&#x2718; 不认识</button>
+                            <span class="card-counter" id="cardCounter">1 / 18</span>
+                            <button class="btn btn-know" id="btnKnow">&#x2714; 认识</button>
+                        </div>
+                        <button class="btn-nav" id="btnNext" title="下一个">&#x25B6;</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz View -->
+            <div id="quizView" class="view">
+                <div class="quiz-container">
+                    <div class="quiz-header">
+                        <h2>选择题测验</h2>
+                        <p>根据中文意思，选择正确的法语</p>
+                    </div>
+                    <div class="quiz-card" id="quizCard">
+                        <div class="quiz-question" id="quizQuestion">你好</div>
+                        <div class="quiz-options" id="quizOptions">
+                            <!-- Populated by JS -->
+                        </div>
+                    </div>
+                    <div class="quiz-footer">
+                        <span class="quiz-counter" id="quizCounter">第 1 / 10 题</span>
+                        <span class="quiz-score" id="quizScore">得分: 0</span>
+                    </div>
+                    <button class="btn btn-primary" id="btnStartQuiz" style="display:none;">开始新一轮测验</button>
+                </div>
+            </div>
+        </main>
+
+        <!-- Toast notification -->
+        <div class="toast" id="toast"></div>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>

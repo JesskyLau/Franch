@@ -1,0 +1,16 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(curl -s http://127.0.0.1:5000/static/app.js)",
+      "Bash(sed -n '218,220p')",
+      "Bash(pkill -f \"python app.py\")",
+      "Bash(python app.py)",
+      "Bash(curl -s http://127.0.0.1:5000/api/levels)",
+      "Bash(curl -s http://127.0.0.1:5000/api/categories?level=elementary)",
+      "Bash(curl -s http://127.0.0.1:5000/api/categories?level=intermediate)",
+      "Bash(curl -s \"http://127.0.0.1:5000/api/vocabulary?level=elementary&category=verbes\")",
+      "Bash(python -c \"import sys,json; d=json.load\\(sys.stdin\\); [print\\(f'  {w[\\\\\"french\\\\\"]:20s} {w[\\\\\"chinese\\\\\"]}'\\) for w in d['words']]\")",
+      "Bash(curl -s http://127.0.0.1:5000/)"
+    ]
+  }
+}
